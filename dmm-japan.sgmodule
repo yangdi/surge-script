@@ -1,0 +1,29 @@
+#!name=DMM 日本分流
+#!desc=将 DMM / FANZA 核心域名与静态资源分流至日本策略
+#!arguments=policy:🇯🇵Google JP | Vmess
+
+[Rule]
+# === 核心主站与鉴权 ===
+DOMAIN-SUFFIX,dmm.co.jp,{{{policy}}}
+DOMAIN-SUFFIX,dmm.com,{{{policy}}}
+DOMAIN-SUFFIX,dmm-extension.com,{{{policy}}}
+DOMAIN-SUFFIX,dmmapis.com,{{{policy}}}
+DOMAIN-SUFFIX,dmmgames.com,{{{policy}}}
+DOMAIN-SUFFIX,dmmpictures.com,{{{policy}}}
+
+# === 登录、支付与前端 API ===
+DOMAIN-SUFFIX,p-smith.com,{{{policy}}}
+DOMAIN-SUFFIX,navismithapis-cdn.com,{{{policy}}}
+DOMAIN-SUFFIX,t-smith.com,{{{policy}}}
+DOMAIN-SUFFIX,dmm.hk,{{{policy}}}
+
+# === 图片、视频与静态 CDN ===
+DOMAIN-SUFFIX,pics.dmm.co.jp,{{{policy}}}
+DOMAIN-SUFFIX,pics.dmm.com,{{{policy}}}
+DOMAIN-SUFFIX,cc3001.dmm.co.jp,{{{policy}}}
+DOMAIN-SUFFIX,awsimgsrc.dmm.co.jp,{{{policy}}}
+DOMAIN-SUFFIX,video.dmm.co.jp,{{{policy}}}
+DOMAIN-SUFFIX,dmm.co.jp.edgesuite.net,{{{policy}}}
+
+# === 兜底（如遇误伤可删掉此行）===
+DOMAIN-KEYWORD,dmm,{{{policy}}}
